@@ -7,7 +7,7 @@ font = pygame.font.Font(None, 52)
 
 screen=pygame.display.set_mode((840, 600))
 clock=pygame.time.Clock()
-running=False
+running=True
 win = False
 lose = False
 
@@ -26,11 +26,6 @@ paddle=Paddle(395,580)
 
 dt = 0
 
-for event in pygame.event.get():
-    if event.type == pygame.KEYDOWN:
-        if event.key == pygame.K_KP_ENTER:
-            running=True
-
 while running:
     for event in pygame.event.get():
         if event.type==pygame.QUIT:
@@ -48,28 +43,20 @@ while running:
             else:
                 pygame.draw.rect(screen, "chartreuse3", brick.rect)
 
-    """for brick in bricks[:20]:
-        if brick.alive:
-            pygame.draw.rect(screen,"brown3",brick.rect)
-    for brick in bricks[20:40]:
-        if brick.alive:
-            pygame.draw.rect(screen, "darkgoldenrod2", brick.rect)
-    for brick in bricks[40:60]:
-        if brick.alive:
-            pygame.draw.rect(screen, "chartreuse3", brick.rect)"""
 
     pygame.draw.rect(screen,"white",paddle.rect)
     ball.draw(screen)
     if lose:
-        text = font.render("You lose!", True, "royalblue2")
+        text = font.render("You lose! Press ENTER to play again", True, "royalblue2")
         screen.blit(text, (330, 400))
     if win:
-        text = font.render("Well done!", True, "orchid3")
+        text = font.render("Well done! Press ENTER to play again", True, "orchid3")
         screen.blit(text, (330, 400))
 
 
-    pygame.display.flip()  # NEW FRAME
+    pygame.display.flip()                                                   # NEW FRAME!
     dt=clock.tick(60)/1000
+
 
     ball.move(dt)
 
@@ -83,9 +70,13 @@ while running:
     if ball.rect.left<=0 or ball.rect.right>=840:
         ball.bounce_x()
     if ball.rect.bottom>=FIELD_HEIGHT:
-        #ball.bounce_y()
         lose=True
         ball.stop()
+
+    for event in pygame.event.get():
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_KP_ENTER:
+                running = True
 
     if ball.rect.colliderect(paddle.rect):
         ball.bounce_y()
